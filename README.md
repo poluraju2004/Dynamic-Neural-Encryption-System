@@ -1,81 +1,387 @@
-# DyNES Java 3.0
+# 🔐 DyNES – Dynamic Neural Encryption System
 
-DyNES is a Java Swing desktop application with a black/neon-green cybersecurity interface. It retains the original educational Feistel modes and adds authenticated AES-256-GCM file encryption.
+### Where Intelligence Meets Encryption
 
-## Requirements
+**DyNES** is a Java-based desktop file encryption and decryption application designed with a futuristic cybersecurity interface. It combines custom educational encryption algorithms, modern authenticated encryption, and animated visual effects.
 
-- Java Development Kit (JDK) 21 or later
-- Apache Maven 3.9 or later (for the Maven build)
-- Windows, macOS, or Linux desktop with a graphical environment
+---
 
-No third-party runtime libraries are required. The encryption features use Java's standard cryptography APIs.
+## 📌 1. Project Overview
 
-## Open and run
+DyNES (Dynamic Neural Encryption System) is designed to demonstrate file encryption and decryption through a user-friendly desktop application.
 
-1. Extract the `DyNES-Java` folder.
-2. Open that folder in VS Code or Eclipse.
-3. Confirm Java 21 is selected.
-4. Open a terminal in the folder containing `pom.xml`.
-5. Build and launch:
+The application provides multiple encryption modes, password-based key generation, file processing, and a Matrix-inspired graphical interface.
+
+Its objective is to explore cryptographic concepts while providing an interactive cybersecurity experience.
+
+## ✨ 2. Features
+
+### 🔒 Encryption and Decryption
+- AES-256-GCM authenticated encryption.
+- Custom Standard DyNES encryption algorithm.
+- Custom Chaos DyNES encryption algorithm.
+- Password-based encryption.
+- File encryption and decryption.
+- File integrity and authentication verification.
+
+### 🎨 Advanced Graphical Interface
+- Black and neon-green cybersecurity theme.
+- Matrix digital-rain animation.
+- Animated scanning effects.
+- Neon glowing buttons.
+- Neural-network-inspired visualization.
+- Interactive desktop interface.
+
+### 🛡️ Password Security
+- Password input field.
+- Show/hide password functionality.
+- Password strength indicator.
+- Password-based key derivation.
+- Wrong-password detection.
+
+### ⚡ Additional Functionality
+- Live encryption progress.
+- Background file processing.
+- File selection and drag-and-drop support.
+- Operation history.
+- Activity logs.
+- Success and error notifications.
+
+---
+
+## 🧰 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Java 21 | Main programming language |
+| Java Swing | Desktop graphical interface |
+| Java AWT | Graphics, rendering and animations |
+| Apache Maven | Dependency and build management |
+| Java Cryptography Architecture (JCA) | Cryptographic APIs |
+| AES-256-GCM | Authenticated encryption |
+| SHA-256 | Cryptographic hashing |
+| PBKDF2 | Password-based key derivation |
+| Java I/O | File reading and writing |
+| SwingWorker | Background processing |
+
+### Development Tools
+- Visual Studio Code
+- Eclipse IDE
+- Apache Maven
+- JDK 21
+
+---
+
+## 🔐 4. Encryption Algorithms
+
+### 4.1 AES-256-GCM
+
+AES-256-GCM is the recommended encryption mode for protecting important files.
+
+Features:
+- 256-bit encryption key.
+- Authenticated encryption.
+- Data integrity verification.
+- Detection of unauthorized modifications.
+
+### 4.2 Standard DyNES
+
+The Standard DyNES algorithm uses a custom Feistel network structure.
+
+Features:
+- 64-bit block processing.
+- 32-bit left and right halves.
+- Multiple encryption rounds.
+- Password-derived round keys.
+
+### 4.3 Chaos DyNES
+
+Chaos DyNES uses a logistic-map-based mathematical transformation as part of its custom Feistel round function.
+
+Features:
+- Chaos-based mathematical transformation.
+- Iterative logistic-map calculation.
+- Configurable encryption rounds.
+
+### 4.4 SHA-256
+
+SHA-256 generates cryptographic hashes for file integrity verification.
+
+### 4.5 PBKDF2
+
+PBKDF2 derives encryption keys from user passwords using a configurable iteration count and salt.
+
+> **Security note:** Standard DyNES and Chaos DyNES are experimental educational algorithms, not independently reviewed cryptographic standards. Use AES-256-GCM for sensitive data.
+
+---
+
+## 🏗️ 5. System Architecture
+
+```text
+                 DyNES Application
+                         |
+                         v
+                  Graphical Interface
+                     Java Swing
+                         |
+             +-----------+-----------+
+             |           |           |
+             v           v           v
+          Password    File Input   Animation
+          Manager     / Output     System
+             |
+             v
+          Key Derivation
+             |
+             v
+        Encryption Engine
+             |
+       +-----+------+
+       |            |
+       v            v
+    AES-GCM     Custom DyNES
+                    |
+              +-----+-----+
+              |           |
+              v           v
+           Standard     Chaos
+           Feistel      Feistel
+              |           |
+              +-----+-----+
+                    |
+                    v
+              Encrypted File
+```
+
+---
+
+## 📁 6. Project Structure
+
+```text
+DyNES-Java/
+│
+├── pom.xml
+├── README.md
+├── run-dynes.bat
+├── run-dynes.sh
+│
+├── src/
+│   └── main/
+│       └── java/
+│           └── com/
+│               └── dynes/
+│                   │
+│                   ├── Main.java
+│                   │
+│                   ├── cipher/
+│                   │   ├── DynesCipher.java
+│                   │   └── AesGcmFileCipher.java
+│                   │
+│                   ├── engines/
+│                   │   └── CryptoEngine.java
+│                   │
+│                   ├── key_manager/
+│                   │   └── KeyManager.java
+│                   │
+│                   ├── utils/
+│                   │   ├── Padding.java
+│                   │   └── OperationHistory.java
+│                   │
+│                   └── gui/
+│                       ├── DynesApp.java
+│                       ├── MatrixRainPanel.java
+│                       └── NeonButton.java
+│
+└── target/
+    └── DyNES-Java-3.0.0.jar
+```
+
+---
+
+## ⚙️ 7. System Requirements
+
+- Operating System: Windows 10/11, Linux or macOS.
+- Java JDK: Version 21 or newer.
+- Apache Maven: Version 3.9 or newer for source builds.
+- RAM: 4 GB recommended.
+- Disk space: Depends on application and encrypted files.
+
+---
+
+## 🚀 8. Installation and Setup
+
+### Step 1: Install Java
+
+Install JDK 21 or newer.
+
+Verify the installation:
+
+```bash
+java -version
+javac -version
+```
+
+### Step 2: Install Apache Maven
+
+Install Apache Maven 3.9 or newer.
+
+Verify:
+
+```bash
+mvn -version
+```
+
+### Step 3: Extract the Project
+
+Extract the downloaded DyNES project ZIP.
+
+Open the `DyNES-Java` directory in VS Code, Eclipse, or IntelliJ IDEA.
+
+---
+
+## ▶️ 9. Running the Application
+
+### Method 1: Run the Executable JAR
+
+Open the terminal in the folder containing the JAR file.
+
+Execute:
+
+```bash
+java -jar DyNES-Java-3.0.0.jar
+```
+
+### Method 2: Run Through Maven
+
+Open a terminal in the project root directory.
+
+Compile:
+
+```bash
+mvn clean compile
+```
+
+Build the application:
 
 ```bash
 mvn clean package
+```
+
+Run:
+
+```bash
 java -jar target/DyNES-Java-3.0.0.jar
 ```
 
-You can also launch from your IDE by running `src/main/java/com/dynes/Main.java`.
+### Method 3: Run Through an IDE
 
-### Windows quick launch
+1. Open the project in VS Code or Eclipse.
+2. Locate `Main.java`.
+3. Open the file.
+4. Click the Run button.
 
-Double-click `run-dynes.bat`. It builds the project with Maven and launches the application.
+---
 
-## How to encrypt a file
+## 🔑 10. How to Encrypt a File
 
-1. Choose AES-256-GCM (recommended) in **ENCRYPTION ENGINE**.
-2. Browse for a file or drag a file onto the target-file field.
-3. Enter a password and repeat it in the confirmation field.
-4. Press **ENCRYPT FILE**.
-5. Choose where to save the encrypted output.
-6. Keep the password safe. DyNES does not store it or provide password recovery.
+1. Launch the DyNES application.
+2. Select a file using the Browse button or drag-and-drop.
+3. Enter your password in the password field.
+4. Select an encryption algorithm.
+5. Choose AES-256-GCM for secure file protection.
+6. Click the ENCRYPT button.
+7. Select the destination for the encrypted file.
+8. Wait until encryption is completed.
 
-AES-GCM encrypted files use the `.dynes` extension by default. The file contains a format header, a random salt, a random nonce, and authenticated ciphertext. The password is processed with PBKDF2-HMAC-SHA256 (310,000 iterations) to derive an AES-256 key.
+The encrypted file will be saved in your selected location.
 
-## How to decrypt a file
+## 🔓 11. How to Decrypt a File
 
-1. Select **AES-256-GCM (recommended)**.
-2. Select the `.dynes` file.
-3. Enter the exact password used to encrypt it. Confirmation is not needed for decryption.
-4. Press **DECRYPT FILE** and choose an output location.
+1. Launch DyNES.
+2. Select the encrypted file.
+3. Enter the original encryption password.
+4. Select the same algorithm used during encryption.
+5. Click DECRYPT.
+6. Select the output location.
+7. Wait for decryption to complete.
 
-AES-GCM verifies authenticity during decryption. A wrong password or modified encrypted file fails authentication; DyNES does not leave the failed plaintext output in place.
+**Important:** AES-256-GCM decryption requires the correct password and an unmodified authenticated encrypted file.
 
-## Other features
+---
 
-- Animated Matrix rain and scanner line
-- Animated neural-network visualization
-- Neon hover buttons and pulsing system status
-- Password show/hide and strength indicator
-- Password confirmation on encryption
-- Live progress percentage, elapsed time, and processing speed
-- Cancel operation button
-- Drag-and-drop file selection
-- SHA-256 hash of completed output
-- Local operation history (metadata only; no passwords or file contents)
+## 🧪 12. Testing
 
-The history file is stored at:
+Recommended test cases:
 
-- Windows: `%USERPROFILE%\\.dynes\\history.log`
-- macOS/Linux: `~/.dynes/history.log`
+| Test Case | Expected Result |
+|---|---|
+| Encrypt a text file | Encrypted file generated |
+| Decrypt with correct password | Original file recovered |
+| Decrypt with incorrect password | Authentication failure |
+| Modify encrypted file | Integrity verification failure |
+| Encrypt an empty file | Successful encryption |
+| Encrypt a large file | Successful processing |
+| Standard mode round trip | Original file recovered |
+| Chaos mode round trip | Original file recovered |
 
-## Legacy educational modes
+Always test with sample files before encrypting important documents.
 
-`BITWISE_STD` and `CHAOS_LOGISTIC` preserve the original DyNES Feistel implementation and rounds setting for learning and compatibility. These modes are **not secure modern file encryption**: they do not provide authenticated encryption, use a weak password-to-key derivation scheme, and should not be used for sensitive or valuable data. Use AES-256-GCM for new files.
+---
 
-Files encrypted with the old Python/Java Feistel version must be decrypted using the same legacy engine, password, and round count. AES-GCM files are a separate format and cannot be decrypted by the legacy modes.
+## 🔐 13. Security Considerations
 
-## Important notes
+- Use AES-256-GCM for sensitive information.
+- Choose a strong and unique password.
+- Never share your encryption password.
+- Keep backups of original files.
+- Do not modify encrypted files.
+- Remember that forgotten passwords cannot be recovered.
+- Use unique nonces for every AES-GCM encryption operation.
+- Protect encryption metadata and authenticate it where appropriate.
 
-- If you lose the password for an AES-GCM file, the contents cannot be recovered by DyNES.
-- Keep a backup of important original files before encrypting.
-- The application never records passwords in its history log.
-- SHA-256 displayed after an operation is a checksum of the produced file; it is not a substitute for AES-GCM authentication.
+---
+
+## 🔮 14. Future Enhancements
+
+Possible future improvements include:
+
+- Multiple-file encryption.
+- Folder encryption.
+- Advanced key management.
+- More detailed encryption reports.
+- Improved security monitoring.
+- Cross-platform installers.
+- Enhanced visualization and animation.
+- Additional cryptographic modes.
+
+---
+
+## 👨‍💻 15. Project Information
+
+| Detail | Information |
+|---|---|
+| Project Name | DyNES |
+| Full Name | Dynamic Neural Encryption System |
+| Version | 3.0 |
+| Programming Language | Java |
+| Java Version | 21 |
+| GUI Framework | Java Swing |
+| Build Tool | Apache Maven |
+| Project Type | Desktop Application |
+| Application Domain | Cybersecurity and Cryptography |
+
+---
+
+## 📜 16. Disclaimer
+
+DyNES is an educational and experimental software project intended to demonstrate cryptographic concepts and desktop application development.
+
+AES-256-GCM is the recommended mode for real-world file protection, subject to correct implementation and secure password handling.
+
+The custom Standard and Chaos algorithms are educational experiments and should not be considered secure replacements for established cryptographic standards.
+
+---
+
+### 🔐 DyNES – Dynamic Neural Encryption System
+
+**Where Intelligence Meets Encryption.**
