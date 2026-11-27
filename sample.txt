@@ -1,0 +1,4 @@
+Welcome to DyNES Java Encryption System.
+
+This is my first Java encryption project.
+Testing file encryption and decryption.
